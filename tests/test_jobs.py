@@ -34,7 +34,7 @@ class BridgeTests(unittest.TestCase):
         self.folder_patch.start()
         self.addCleanup(self.folder_patch.stop)
         self.status_patch = patch.object(server, 'read_status', lambda: {
-            'connected': True, 'bridge_version': 2,
+            'connected': True, 'bridge_version': 3,
             'rip': {'name': self.rip.name, 'file_name': self.rip.file_name}})
         self.status_patch.start()
         self.addCleanup(self.status_patch.stop)
@@ -62,6 +62,17 @@ class BridgeTests(unittest.TestCase):
             self.assertTrue(Path(result['output']).exists())
             with self.assertRaises(ValueError):
                 server.ripx_export(destination, kind)
+
+    def test_note_inspection_returns_harmonics(self):
+        harmonic = SimpleNamespace(multiple=1, volume=SimpleNamespace(db=-8), pitch=SimpleNamespace(midi_number=60))
+        self.rip.notes = [SimpleNamespace(instrument='Piano', start=.25, end=.5,
+            pitch=SimpleNamespace(midi_number=60), percussion=False, volume=SimpleNamespace(db=-4),
+            slices=SimpleNamespace(harmonics=[harmonic]))]
+        job = server.ripx_inspect_notes(0, 1, instrument='Piano', harmonics=True)
+        self.tick(None)
+        result = server.ripx_job(job['job_id'])
+        self.assertEqual(result['total'], 1)
+        self.assertEqual(result['notes'][0]['harmonics'][0]['volume_db'], -8)
 
     def test_changed_rip_and_expired_request_do_not_export(self):
         destination = self.home / 'output'
