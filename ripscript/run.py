@@ -70,6 +70,12 @@ def ripscript():
 						selection=selection, options=options)
 					if code != EXPORT_SUCCESS:
 						raise RuntimeError("RipX export failed (code: %s); output may be incomplete in %s" % (code, destination))
+					if kind == "midi":
+						valid = os.path.isfile(path) and os.path.getsize(path) > 0
+					else:
+						valid = os.path.isdir(path) and any(name.lower().endswith(".wav") and os.path.getsize(os.path.join(path, name)) > 0 for name in os.listdir(path))
+					if not valid:
+						raise RuntimeError("RipX reported success but produced no output in %s" % destination)
 					result = {"state": "complete", "output": path, "operation": kind}
 				else:
 					raise ValueError("Unknown operation")

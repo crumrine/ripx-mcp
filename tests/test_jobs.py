@@ -79,6 +79,12 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(server.ripx_job(job['job_id'])['state'], 'failed')
         self.assertFalse(destination.exists())
 
+    def test_success_without_output_is_failure(self):
+        self.rip.export = lambda **kwargs: 0
+        job = server.ripx_export(str(self.home / 'empty'), 'midi')
+        self.tick(None)
+        self.assertEqual(server.ripx_job(job['job_id'])['state'], 'failed')
+
     def test_rejects_invalid_inputs(self):
         for start, end in [(None, 2), (float('nan'), 3), (4, 3)]:
             with self.assertRaises(ValueError):

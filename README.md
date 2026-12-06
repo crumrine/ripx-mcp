@@ -25,6 +25,6 @@ The bridge creates the destination directory exclusively and never intentionally
 
 The bridge stores status and job receipts, including current Rip names and paths, under `~/.ripx-mcp` with user-only permissions by default. Your MCP client and other processes running as your user can read them. Audio stays local unless your client or other software shares it. Remove old receipts when no longer needed.
 
-The original status bridge was tested on macOS with RipX DAW PRO 9.0.0. Export and inspection support are experimental until tested with a running RipX instance; other platforms and versions are untested.
+Tested on macOS with RipX DAW PRO 9.0.0 using a short real Rip: instrument inspection, stem-group WAV, layer WAV, and simple MIDI exports. Other platforms and versions are untested.
 
 Not affiliated with Hit'n'Mix.
