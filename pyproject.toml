@@ -1,7 +1,7 @@
 [project]
 name = "ripx-mcp"
 version = "0.1.0"
-description = "Read-only local MCP bridge for RipX DAW PRO"
+description = "Local MCP bridge for RipX DAW PRO"
 requires-python = ">=3.10"
 dependencies = ["mcp>=1.0,<2"]
 
